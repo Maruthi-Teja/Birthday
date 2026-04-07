@@ -54,7 +54,7 @@
       box-shadow: 0 8px 30px rgba(255,107,157,0.3);
     }
     .gate-num {
-      font-size: clamp(3rem, 7vw, 4.5rem); font-weight: 700;
+      font-size: clamp(4.2rem, 10vw, 6rem); font-weight: 700;
       background: linear-gradient(135deg, var(--pink), var(--gold));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text; transition: transform 0.2s;
@@ -68,6 +68,7 @@
     }
     @keyframes fadeInOut { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
     .gate-skip {
+      display: none;
       margin-top: 50px; padding: 14px 40px;
       background: transparent; border: 1px solid rgba(255,255,255,0.15);
       border-radius: 50px; color: rgba(255,255,255,0.5);
@@ -309,18 +310,17 @@
 
     }
 
-    // TESTING: 30-second timer
-    const testEndTime = new Date(Date.now() + 30 * 1000);
-    function updateTestGateTimer() {
-      const diff = testEndTime - new Date();
+    // Countdown to birthday
+    function updateGateTimer() {
+      const diff = birthdayDate - new Date();
       if (diff <= 0) { clearInterval(gateTimerInterval); gateCountdown.style.display='none'; gateCelebration.classList.add('active'); return; }
-      updateGateNum('gateDays', 0);
-      updateGateNum('gateHours', 0);
+      updateGateNum('gateDays', Math.floor(diff/(1000*60*60*24)));
+      updateGateNum('gateHours', Math.floor((diff/(1000*60*60))%24));
       updateGateNum('gateMins', Math.floor((diff/60000)%60));
       updateGateNum('gateSecs', Math.floor((diff/1000)%60));
     }
-    gateTimerInterval = setInterval(updateTestGateTimer, 1000);
-    updateTestGateTimer();
+    gateTimerInterval = setInterval(updateGateTimer, 1000);
+    updateGateTimer();
 
     document.getElementById('gateEnter').addEventListener('click', openGate);
     document.getElementById('gateSkip').addEventListener('click', openGate);
