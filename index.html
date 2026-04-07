@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* ===================== COUNTDOWN GATE ===================== */
+    #countdownGate {
+      position: fixed; inset: 0; z-index: 99999;
+      background: radial-gradient(ellipse at center, #1a0a2e 0%, #0d0015 70%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: opacity 1.2s ease-out, transform 1.2s ease-out, visibility 1.2s;
+      overflow: hidden;
+    }
+    #countdownGate.hide {
+      opacity: 0; visibility: hidden; pointer-events: none; transform: scale(1.1);
+    }
+    .gate-particles { position: absolute; inset: 0; pointer-events: none; }
+    .gate-heart {
+      width: 120px; height: 120px;
+      animation: heartPulse 0.8s ease-in-out infinite alternate;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 30px rgba(255, 107, 157, 0.6));
+    }
+    @keyframes heartPulse { from { transform: scale(1); } to { transform: scale(1.3); } }
+    .gate-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--soft-purple); margin-bottom: 8px;
+    }
+    .gate-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      background: linear-gradient(135deg, var(--pink), var(--gold), var(--pink));
+      background-size: 300% 300%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: shimmer 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.4));
+      margin-bottom: 40px;
+    }
+    .gate-timer { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+    .gate-box {
+      background: rgba(255,255,255,0.06); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,107,157,0.25); border-radius: 20px;
+      padding: 20px 25px; min-width: 100px; text-align: center;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .gate-box:hover {
+      transform: translateY(-4px); border-color: var(--pink);
+      box-shadow: 0 8px 30px rgba(255,107,157,0.3);
+    }
+    .gate-num {
+      font-size: clamp(3rem, 7vw, 4.5rem); font-weight: 700;
+      background: linear-gradient(135deg, var(--pink), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; transition: transform 0.2s;
+    }
+    .gate-unit { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 2px; color: var(--soft-purple); margin-top: 6px; font-weight: 400; }
+    .gate-msg {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+      color: var(--pink); margin-top: 35px;
+      animation: fadeInOut 2s ease-in-out infinite;
+    }
+    @keyframes fadeInOut { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    .gate-skip {
+      margin-top: 50px; padding: 14px 40px;
+      background: transparent; border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px; color: rgba(255,255,255,0.5);
+      font-family: 'Poppins', sans-serif; font-size: 1rem;
+      cursor: pointer; transition: all 0.3s; letter-spacing: 1px;
+    }
+    .gate-skip:hover { border-color: var(--pink); color: var(--pink); box-shadow: 0 0 20px rgba(255,107,157,0.2); }
+    .gate-celebration { display: none; flex-direction: column; align-items: center; text-align: center; }
+    .gate-celebration.active { display: flex; }
+    .gate-celebration h2 {
+      font-family: 'Great Vibes', cursive; font-size: clamp(3rem, 8vw, 6rem);
+      background: linear-gradient(135deg, var(--pink), var(--gold), var(--pink));
+      background-size: 300% 300%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: shimmer 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 40px rgba(255,107,157,0.6));
+    }
+    .gate-celebration p { font-family: 'Dancing Script', cursive; font-size: 1.7rem; color: var(--soft-purple); margin-top: 15px; }
+    .gate-enter-btn {
+      margin-top: 40px; padding: 16px 50px;
+      background: linear-gradient(135deg, var(--pink), var(--deep-pink));
+      border: none; border-radius: 50px; color: #fff;
+      font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 600;
+      cursor: pointer; transition: all 0.3s; letter-spacing: 1px;
+      box-shadow: 0 5px 30px rgba(255,107,157,0.4);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .gate-enter-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 40px rgba(255,107,157,0.6); }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 5px 30px rgba(255,107,157,0.4); }
+      50% { box-shadow: 0 5px 50px rgba(255,107,157,0.7); }
+    }
+
+    .main-content { opacity: 0; transform: translateY(30px); transition: opacity 1s ease-out 0.3s, transform 1s ease-out 0.3s; }
+    .main-content.revealed { opacity: 1; transform: translateY(0); }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      min-height: 100vh; display: flex;
+      align-items: center; justify-content: center;
+      position: relative; z-index: 2;
+      padding: 20px 20px 100px;
+    }
+
+    .hero-layout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 900px;
+      gap: 10px;
+    }
+
+    .hero-photo-wrap {
+      flex-shrink: 0;
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, black 45%, transparent 72%);
+      mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, black 45%, transparent 72%);
+    }
+
+    .hero-photo {
+      width: clamp(220px, 35vw, 340px);
+      max-height: 60vh;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      animation: photoFloat 4s ease-in-out infinite;
+    }
+    @keyframes photoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-text {
+      text-align: left;
+      flex: 1;
+    }
+
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--pink), var(--gold), var(--pink));
+      background-size: 300% 300%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 30px rgba(255, 107, 157, 0.35));
+    }
+
+    .hero-name {
+      display: block;
+      font-family: 'Great Vibes', cursive;
+      font-size: 0.8em;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      margin-top: 5px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--soft-purple); margin-top: 15px;
+    }
+    .hero-message {
+      max-width: 500px; margin-top: 20px;
+      font-size: 1.1rem; line-height: 1.8;
+      color: rgba(255,255,255,0.85);
+      font-weight: 300;
+    }
+
+
+    /* ===================== MUSIC ===================== */
+
+
+    /* Responsive gate */
+    @media (max-width: 600px) {
+      .gate-box { min-width: 75px; padding: 14px 16px; }
+      .gate-num { font-size: 2.5rem; }
+      .gate-timer { gap: 10px; }
+      .hero-layout { flex-direction: column; text-align: center; }
+      .hero-text { text-align: center; }
+      .hero-photo { width: clamp(180px, 50vw, 260px); }
+      .hero-title { font-size: clamp(2.2rem, 9vw, 3.5rem); }
+      .hero-message { margin-left: auto; margin-right: auto; }
+      .hero-message { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== COUNTDOWN GATE ======== -->
+  <div id="countdownGate">
+    <div class="gate-particles" id="gateParticles"></div>
+    <div id="gateCountdown">
+      <div class="gate-heart">
+        <svg viewBox="0 0 100 100">
+          <path d="M50,88 C25,65 5,50 5,30 C5,15 18,5 30,5 C38,5 45,10 50,18 C55,10 62,5 70,5 C82,5 95,15 95,30 C95,50 75,65 50,88Z" fill="var(--pink)" />
+        </svg>
+      </div>
+      <p class="gate-label">A surprise is waiting for you!</p>
+      <h1 class="gate-title">Your Birthday Countdown</h1>
+      <div class="gate-timer">
+        <div class="gate-box"><div class="gate-num" id="gateDays">00</div><div class="gate-unit">Days</div></div>
+        <div class="gate-box"><div class="gate-num" id="gateHours">00</div><div class="gate-unit">Hours</div></div>
+        <div class="gate-box"><div class="gate-num" id="gateMins">00</div><div class="gate-unit">Minutes</div></div>
+        <div class="gate-box"><div class="gate-num" id="gateSecs">00</div><div class="gate-unit">Seconds</div></div>
+      </div>
+      <p class="gate-msg">✨ Something magical is coming... ✨</p>
+      <button class="gate-skip" id="gateSkip">Peek Inside Early →</button>
+    </div>
+    <div class="gate-celebration" id="gateCelebration">
+      <h2>🎉 Happy Birthday! 🎉</h2>
+      <p>The wait is over, my love!</p>
+      <button class="gate-enter-btn" id="gateEnter">Open Your Surprise 💝</button>
+    </div>
+  </div>
+
+  <!-- ======== MAIN CONTENT ======== -->
+  <div class="main-content" id="mainContent">
+    <canvas class="stars" id="starsCanvas"></canvas>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <section class="hero">
+      <div class="hero-layout">
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="photos/gifs/her-removebg-preview.png" alt="Birthday Girl" />
+        </div>
+        <div class="hero-text">
+          <h1 class="hero-title">
+            Happy<br>Birthday
+            <span class="hero-name">Deekshu!</span>
+          </h1>
+          <p class="hero-subtitle">To the most beautiful soul in my life</p>
+          <p class="hero-message">
+            Today is all about you, my love. Every moment with you is a gift,
+            and I'm so grateful the universe brought us together.
+            Here's to another year of love, laughter, and unforgettable memories. 💕
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav-bar">
+      <span></span>
+      <div class="nav-dots">
+        <div class="nav-dot active"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+      </div>
+      <a href="cake.html" class="nav-btn gold">Blow the Candles 🎂 →</a>
+    </nav>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    const birthdayDate = new Date('2026-04-08T00:00:00');
+
+    // ========== GATE ==========
+    const gate = document.getElementById('countdownGate');
+    const gateCountdown = document.getElementById('gateCountdown');
+    const gateCelebration = document.getElementById('gateCelebration');
+    const gateParticles = document.getElementById('gateParticles');
+    let gateOpen = false, gateTimerInterval = null;
+
+    function createGateParticle() {
+      const p = document.createElement('div');
+      const emojis = ['✨','💖','⭐','🌸','💕'];
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.cssText = `position:absolute;bottom:-20px;left:${Math.random()*100}%;font-size:${Math.random()*14+10}px;opacity:0;animation:floatUp ${Math.random()*6+5}s linear infinite;animation-delay:${Math.random()*3}s;`;
+      gateParticles.appendChild(p);
+      setTimeout(() => p.remove(), 12000);
+    }
+    const gateParticleInterval = setInterval(createGateParticle, 600);
+
+    function updateGateNum(id, val) {
+      const el = document.getElementById(id);
+      const str = String(val).padStart(2, '0');
+      if (el.textContent !== str) {
+        el.style.transform = 'scale(1.2)';
+        el.textContent = str;
+        setTimeout(() => el.style.transform = 'scale(1)', 200);
+      }
+    }
+
+    function openGate() {
+      if (gateOpen) return;
+      gateOpen = true;
+      clearInterval(gateTimerInterval);
+      clearInterval(gateParticleInterval);
+      gate.classList.add('hide');
+      document.getElementById('mainContent').classList.add('revealed');
+      setTimeout(initMainSite, 400);
+
+    }
+
+    // TESTING: 30-second timer
+    const testEndTime = new Date(Date.now() + 30 * 1000);
+    function updateTestGateTimer() {
+      const diff = testEndTime - new Date();
+      if (diff <= 0) { clearInterval(gateTimerInterval); gateCountdown.style.display='none'; gateCelebration.classList.add('active'); return; }
+      updateGateNum('gateDays', 0);
+      updateGateNum('gateHours', 0);
+      updateGateNum('gateMins', Math.floor((diff/60000)%60));
+      updateGateNum('gateSecs', Math.floor((diff/1000)%60));
+    }
+    gateTimerInterval = setInterval(updateTestGateTimer, 1000);
+    updateTestGateTimer();
+
+    document.getElementById('gateEnter').addEventListener('click', openGate);
+    document.getElementById('gateSkip').addEventListener('click', openGate);
+
+    // Start music on first interaction with the page
+    function startMusicOnce() {
+      const musicBtn = document.getElementById('musicToggle');
+      if (musicBtn && sessionStorage.getItem('musicPlaying') !== 'true') {
+        musicBtn.click();
+      }
+      document.removeEventListener('click', startMusicOnce);
+      document.removeEventListener('touchstart', startMusicOnce);
+    }
+    document.addEventListener('click', startMusicOnce);
+    document.addEventListener('touchstart', startMusicOnce);
+
+    // ========== MAIN SITE ==========
+    let mainInit = false;
+    function initMainSite() {
+      if (mainInit) return;
+      mainInit = true;
+
+      // Stars
+      const c = document.getElementById('starsCanvas'), ctx = c.getContext('2d');
+      let stars = [];
+      function resize() { c.width = innerWidth; c.height = innerHeight; }
+      resize(); addEventListener('resize', resize);
+      for (let i = 0; i < 200; i++) stars.push({ x: Math.random()*c.width, y: Math.random()*c.height, s: Math.random()*2+0.5, o: Math.random(), t: Math.random()*0.02+0.005 });
+      (function anim() {
+        ctx.clearRect(0,0,c.width,c.height);
+        stars.forEach(s => { s.o += s.t; if(s.o>1||s.o<0.2) s.t*=-1; ctx.beginPath(); ctx.arc(s.x,s.y,s.s,0,Math.PI*2); ctx.fillStyle=`rgba(255,255,255,${s.o})`; ctx.fill(); });
+        requestAnimationFrame(anim);
+      })();
+
+      // Hearts
+      const hc = document.getElementById('floatingHearts');
+      const hemojis = ['💕','💖','💗','💝','✨','🌸','🦋','🌹'];
+      setInterval(() => {
+        const h = document.createElement('div'); h.className='floating-heart';
+        h.textContent = hemojis[Math.floor(Math.random()*hemojis.length)];
+        h.style.left=Math.random()*100+'%'; h.style.fontSize=(Math.random()*18+12)+'px'; h.style.animationDuration=(Math.random()*8+6)+'s';
+        hc.appendChild(h); setTimeout(()=>h.remove(),16000);
+      }, 800);
+
+
+      // Typewriter
+      const hm = document.querySelector('.hero-message');
+      const ot = hm.textContent; hm.textContent = '';
+      let ci = 0;
+      setTimeout(() => { const tw = setInterval(() => { if(ci<ot.length){hm.textContent+=ot[ci];ci++;}else clearInterval(tw);}, 30); }, 500);
+
+      // Confetti burst
+      const cc = document.getElementById('confettiContainer');
+      const cols = ['#ff6b9d','#ffd700','#ff1744','#e040fb','#7c4dff','#00e5ff','#69f0ae'];
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => {
+          const p = document.createElement('div'); p.className='confetti-piece';
+          p.style.left=Math.random()*100+'%'; p.style.background=cols[Math.floor(Math.random()*cols.length)];
+          p.style.width=(Math.random()*8+5)+'px'; p.style.height=(Math.random()*8+5)+'px';
+          p.style.borderRadius=Math.random()>0.5?'50%':'2px'; p.style.animationDuration=(Math.random()*3+2)+'s';
+          cc.appendChild(p); setTimeout(()=>p.remove(),6000);
+        }, i * 30);
+      }
+    }
+
+    // Sparkle
+    document.addEventListener('click', e => {
+      const sp = ['✨','💖','⭐','💕','🦋'];
+      for (let i=0;i<5;i++){const s=document.createElement('div');s.className='sparkle';s.textContent=sp[Math.floor(Math.random()*sp.length)];s.style.left=(e.clientX+(Math.random()-.5)*50)+'px';s.style.top=(e.clientY+(Math.random()-.5)*50)+'px';s.style.fontSize=(Math.random()*12+10)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),600);}
+    });
+  </script>
+</body>
+</html>

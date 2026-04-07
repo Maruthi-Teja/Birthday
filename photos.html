@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Beautiful Moments 📸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .page { padding-bottom: 80px; }
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px; max-width: 900px; width: 100%;
+      margin: 0 auto;
+    }
+    .photo-card {
+      position: relative; border-radius: 18px; overflow: hidden;
+      aspect-ratio: 1; background: rgba(255,255,255,0.05);
+      border: 2px solid rgba(255,107,157,0.2);
+      transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
+      cursor: pointer;
+    }
+    .photo-card:hover {
+      transform: translateY(-8px) rotate(1deg);
+      border-color: var(--pink);
+      box-shadow: 0 15px 50px rgba(255,107,157,0.3);
+    }
+    .photo-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .photo-card:hover img { transform: scale(1.1); }
+    .photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent 50%);
+      display: flex; align-items: flex-end;
+      padding: 18px; opacity: 0; transition: opacity 0.3s;
+    }
+    .photo-card:hover .photo-overlay { opacity: 1; }
+    .photo-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.2rem; color: #fff;
+    }
+    .photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(255,107,157,0.1), rgba(156,39,176,0.1));
+      font-size: 3rem;
+    }
+    .photo-placeholder span {
+      font-size: 0.85rem; color: var(--soft-purple);
+      margin-top: 8px;
+    }
+    .hint {
+      margin-top: 25px; color: rgba(255,255,255,0.4);
+      font-size: 0.85rem;
+    }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(0,0,0,0.9); display: none;
+      align-items: center; justify-content: center;
+      cursor: pointer; backdrop-filter: blur(10px);
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 90vw; max-height: 90vh;
+      border-radius: 12px; border: 3px solid var(--pink);
+      box-shadow: 0 0 50px rgba(255,107,157,0.4);
+    }
+    @media (hover: none), (max-width: 600px) {
+      .photo-overlay {
+        opacity: 1;
+      }
+      .photo-card:active {
+        transform: scale(0.97);
+      }
+    }
+    @media (max-width: 600px) {
+      .photo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .photo-caption { font-size: 1rem; }
+      .photo-placeholder { font-size: 2rem; }
+      .photo-placeholder span { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas class="stars" id="starsCanvas"></canvas>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="page">
+    <h2 class="section-title">Our Beautiful Moments</h2>
+    <div class="photo-gallery">
+      <div class="photo-card">
+        <img src="photos/first_date.JPG" alt="First Date" />
+        <div class="photo-overlay"><span class="photo-caption">First Date 💕</span></div>
+      </div>
+      <div class="photo-card">
+        <img src="photos/together.JPG" alt="Together" />
+        <div class="photo-overlay"><span class="photo-caption">Together 💖</span></div>
+      </div>
+      <div class="photo-card">
+        <img src="photos/festivals.jpeg" alt="Festivals" />
+        <div class="photo-overlay"><span class="photo-caption">Festivals 🎊</span></div>
+      </div>
+      <div class="photo-card">
+        <img src="photos/celebrations.jpeg" alt="Celebrations" />
+        <div class="photo-overlay"><span class="photo-caption">Celebrations 🎉</span></div>
+      </div>
+      <div class="photo-card">
+        <img src="photos/movies.jpeg" alt="Movies" />
+        <div class="photo-overlay"><span class="photo-caption">Movies 🎬</span></div>
+      </div>
+      <div class="photo-card">
+        <img src="photos/recent_moment.jpeg" alt="Recent Moment" />
+        <div class="photo-overlay"><span class="photo-caption">Recent Moment 💝</span></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:20px;font-family:'Dancing Script',cursive;font-size:1.2rem;color:var(--pink);animation:fadeInOut 2s ease-in-out infinite;">👆 Click on any photo to view 💕</p>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="" id="lightboxImg" />
+  </div>
+
+  <nav class="nav-bar">
+    <a href="cake.html" class="nav-btn">← Back</a>
+    <div class="nav-dots">
+      <div class="nav-dot"></div>
+      <div class="nav-dot"></div>
+      <div class="nav-dot active"></div>
+      <div class="nav-dot"></div>
+      <div class="nav-dot"></div>
+      <div class="nav-dot"></div>
+    </div>
+    <a href="letter.html" class="nav-btn gold">Next →</a>
+  </nav>
+
+  <script src="shared.js"></script>
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbi = document.getElementById('lightboxImg');
+    document.querySelectorAll('.photo-card').forEach(card => {
+      card.addEventListener('click', e => {
+        e.stopPropagation();
+        const img = card.querySelector('img');
+        if (img) {
+          lbi.src = img.src;
+          lb.classList.add('active');
+        }
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('active'));
+  </script>
+</body>
+</html>

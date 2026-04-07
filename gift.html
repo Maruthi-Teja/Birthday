@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Special Gift!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink: #ff6b9d;
+      --deep-pink: #c2185b;
+      --gold: #ffd700;
+      --soft-purple: #e1bee7;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0d0015 0%, #1a0a2e 30%, #2d1b4e 60%, #1a0a2e 100%);
+      color: #fff; overflow-x: hidden; min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='18' font-size='18'%3E💖%3C/text%3E%3C/svg%3E"), auto;
+    }
+
+    .back-btn {
+      position: fixed; top: 20px; left: 20px; z-index: 100;
+      padding: 10px 22px; border-radius: 50px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 107, 157, 0.3);
+      color: var(--pink); text-decoration: none;
+      font-size: 0.85rem; transition: all 0.3s;
+    }
+    .back-btn:hover {
+      background: var(--pink); color: #fff;
+      box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+    }
+
+    /* ============ STAGES ============ */
+    .stage {
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 20px;
+      min-height: 100vh; width: 100%;
+      animation: fadeIn 0.6s ease-out;
+    }
+    .stage.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ============ GIFT BOX ============ */
+    .gift-box-wrapper {
+      position: relative; cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .gift-box-wrapper:hover { transform: scale(1.05); }
+
+    .gift-box {
+      width: 200px; height: 180px; position: relative;
+    }
+    .box-bottom {
+      width: 200px; height: 130px;
+      background: linear-gradient(135deg, var(--pink), var(--deep-pink));
+      border-radius: 10px; position: absolute; bottom: 0;
+      box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+    }
+    .box-lid {
+      width: 220px; height: 40px;
+      background: linear-gradient(135deg, #ff8aaf, var(--pink));
+      border-radius: 8px; position: absolute;
+      top: 10px; left: -10px;
+      transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      z-index: 2;
+    }
+    .gift-box-wrapper.opened .box-lid {
+      transform: translateY(-80px) rotate(-25deg);
+    }
+    .ribbon-v {
+      position: absolute; width: 25px;
+      background: var(--gold); left: 50%; top: 0;
+      transform: translateX(-50%); height: 100%;
+      z-index: 1;
+    }
+    .ribbon-h {
+      position: absolute; height: 25px;
+      background: var(--gold); top: 50%;
+      transform: translateY(-50%); width: 100%;
+      z-index: 1;
+    }
+    .lid-ribbon {
+      position: absolute; width: 25px; height: 100%;
+      background: var(--gold); left: 50%;
+      transform: translateX(-50%);
+    }
+    .bow {
+      position: absolute; top: -25px; left: 50%;
+      transform: translateX(-50%); font-size: 3rem;
+      z-index: 3; filter: drop-shadow(0 3px 10px rgba(255, 215, 0, 0.5));
+    }
+    .gift-glow {
+      position: absolute; inset: -40px;
+      background: radial-gradient(circle, rgba(255, 107, 157, 0.25), transparent 70%);
+      border-radius: 50%; pointer-events: none;
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .stage-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      background: linear-gradient(135deg, var(--pink), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 30px;
+    }
+    .stage-subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: var(--soft-purple); margin-top: 25px;
+      animation: fadeInOut 2s ease-in-out infinite;
+    }
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ============ STAGE 2: Question ============ */
+    .question-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 600; max-width: 500px;
+      line-height: 1.6; margin-bottom: 40px;
+    }
+    .btn-row {
+      display: flex; gap: 20px; flex-wrap: wrap;
+      justify-content: center;
+    }
+    .yes-btn, .no-btn {
+      padding: 16px 40px; border: none; border-radius: 50px;
+      font-family: 'Poppins', sans-serif; font-size: 1.1rem;
+      font-weight: 600; cursor: pointer; transition: all 0.3s;
+    }
+    .yes-btn {
+      background: linear-gradient(135deg, var(--pink), var(--deep-pink));
+      color: #fff;
+      box-shadow: 0 5px 25px rgba(255, 107, 157, 0.4);
+    }
+    .yes-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 35px rgba(255, 107, 157, 0.5);
+    }
+    .no-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    /* ============ STAGE 3: Tease ============ */
+    .tease-emoji {
+      font-size: clamp(4rem, 12vw, 8rem);
+      margin-bottom: 20px;
+      animation: bounceEmoji 1s ease-in-out infinite;
+    }
+    @keyframes bounceEmoji {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-15px) rotate(-5deg); }
+      75% { transform: translateY(-10px) rotate(5deg); }
+    }
+    .tease-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.2rem, 4vw, 1.8rem);
+      font-weight: 600; max-width: 550px;
+      line-height: 1.6; margin-bottom: 15px;
+    }
+    .tease-sub {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      color: var(--pink); margin-bottom: 40px;
+    }
+
+    /* ============ STAGE 4: Final ============ */
+    .final-heart {
+      font-size: clamp(5rem, 15vw, 10rem);
+      animation: heartPulse 0.8s ease-in-out infinite alternate;
+    }
+    @keyframes heartPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+    .final-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      background: linear-gradient(135deg, var(--pink), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-top: 20px;
+      max-width: 500px; line-height: 1.4;
+    }
+    .final-sub {
+      font-size: 1rem; color: rgba(255,255,255,0.6);
+      margin-top: 25px;
+    }
+    .home-btn {
+      margin-top: 30px; padding: 14px 40px;
+      background: linear-gradient(135deg, var(--gold), #ffab00);
+      border: none; border-radius: 50px; color: #1a0a2e;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all 0.3s;
+      text-decoration: none;
+      box-shadow: 0 5px 25px rgba(255, 215, 0, 0.3);
+    }
+    .home-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px rgba(255, 215, 0, 0.5);
+    }
+
+    /* ============ CONFETTI & SPARKLE ============ */
+    .confetti-container {
+      position: fixed; top: -20px; left: 0; right: 0;
+      z-index: 998; pointer-events: none; height: 100vh;
+    }
+    .confetti-piece {
+      position: absolute; top: -20px;
+      width: 10px; height: 10px;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+    .sparkle {
+      position: fixed; pointer-events: none; z-index: 9999;
+      animation: sparklePop 0.6s ease-out forwards;
+    }
+    @keyframes sparklePop {
+      0% { transform: scale(0) rotate(0); opacity: 1; }
+      50% { transform: scale(1.2) rotate(180deg); opacity: 0.8; }
+      100% { transform: scale(0) rotate(360deg); opacity: 0; }
+    }
+    .floating-hearts {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .floating-heart {
+      position: absolute; bottom: -60px;
+      animation: floatUp linear infinite; opacity: 0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(-110vh) rotate(720deg) scale(1.2); opacity: 0; }
+    }
+
+    /* ============ MOBILE ============ */
+    @media (max-width: 600px) {
+      .gift-box { width: 150px; height: 140px; }
+      .box-bottom { width: 150px; height: 100px; }
+      .box-lid { width: 170px; height: 32px; left: -10px; }
+      .ribbon-v { width: 18px; }
+      .ribbon-h { height: 18px; }
+      .lid-ribbon { width: 18px; }
+      .bow { font-size: 2.2rem; top: -20px; }
+      .yes-btn, .no-btn { padding: 12px 28px; font-size: 1rem; }
+      .btn-row { gap: 12px; }
+      .back-btn { padding: 8px 16px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="cause.html" class="back-btn">← Back</a>
+
+  <div class="floating-hearts" id="floatingHearts"></div>
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <!-- STAGE 1: Gift Box -->
+  <div class="stage active" id="stage1">
+    <h1 class="stage-title">You have a gift!</h1>
+    <div class="gift-box-wrapper" id="giftBox">
+      <div class="gift-glow"></div>
+      <div class="gift-box">
+        <div class="box-lid">
+          <div class="lid-ribbon"></div>
+          <div class="bow">🎀</div>
+        </div>
+        <div class="box-bottom">
+          <div class="ribbon-v"></div>
+          <div class="ribbon-h"></div>
+        </div>
+      </div>
+    </div>
+    <p class="stage-subtitle">✨ Tap the gift to open it! ✨</p>
+  </div>
+
+  <!-- STAGE 2: Question -->
+  <div class="stage" id="stage2">
+    <p class="question-text">Hmm... wait 🤔<br>Do you really want another gift?</p>
+    <div class="btn-row">
+      <button class="yes-btn" id="yesBtn">Yes, obviously! 🎁</button>
+      <button class="no-btn" id="noBtn">No, I'm fine 😊</button>
+    </div>
+  </div>
+
+  <!-- STAGE 3: Tease -->
+  <div class="stage" id="stage3">
+    <div class="tease-emoji">😏</div>
+    <p class="tease-text">Seriously?! You want another gift?</p>
+    <p class="tease-sub">Even after having ME?! 💁‍♂️</p>
+    <div class="btn-row">
+      <button class="yes-btn" id="yesBtn2">Umm... yes? 👉👈</button>
+      <button class="no-btn" id="noBtn2">Okay fine, you're enough 😂</button>
+    </div>
+  </div>
+
+  <!-- STAGE 4: More Tease (if they still say yes) -->
+  <div class="stage" id="stage4">
+    <div class="tease-emoji">😤💅</div>
+    <p class="tease-text">Excuse me?!<br>I AM the gift!</p>
+    <p class="tease-sub">The best one you'll ever get! 👑</p>
+    <div class="btn-row">
+      <button class="yes-btn" id="yesBtn3">Fine, you're the best gift ever 🥺</button>
+    </div>
+  </div>
+
+  <!-- STAGE 5: Happy ending -->
+  <div class="stage" id="stage5">
+    <div class="final-heart">💝</div>
+    <p class="final-text">That's more like it! 😘</p>
+    <p class="tease-sub" style="margin-top: 15px;">
+      You already have the greatest gift of all...
+    </p>
+    <p class="tease-text" style="margin-top: 5px; font-size: clamp(1.5rem, 4vw, 2.2rem);">ME! 💃✨</p>
+    <p class="final-sub">Just kidding... or am I? 😏💕</p>
+    <a href="index.html" class="home-btn">🏠 Start Over</a>
+  </div>
+
+  <!-- STAGE: Wholesome (if they say no / you're enough) -->
+  <div class="stage" id="stageWholesome">
+    <div class="final-heart">🥹💖</div>
+    <p class="final-text">Aww, you're so sweet!</p>
+    <p class="tease-sub" style="margin-top: 15px;">
+      You're right though... we're each other's best gift 💕
+    </p>
+    <p class="final-sub" style="margin-top: 10px;">Happy Birthday, my love! 🎂</p>
+    <a href="index.html" class="home-btn">🏠 Start Over</a>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    function showStage(id) {
+      document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+      const stage = document.getElementById(id);
+      stage.classList.add('active');
+      stage.style.animation = 'none';
+      stage.offsetHeight;
+      stage.style.animation = 'fadeIn 0.6s ease-out';
+    }
+
+    // Stage 1: Open gift box
+    const giftBox = document.getElementById('giftBox');
+    giftBox.addEventListener('click', () => {
+      giftBox.classList.add('opened');
+      triggerConfetti();
+      setTimeout(() => showStage('stage2'), 1200);
+    });
+
+    // Stage 2
+    document.getElementById('yesBtn').addEventListener('click', () => showStage('stage3'));
+    document.getElementById('noBtn').addEventListener('click', () => {
+      triggerConfetti();
+      showStage('stageWholesome');
+    });
+
+    // Stage 3: The "No" button runs away!
+    const noBtn2 = document.getElementById('noBtn2');
+    let dodgeCount = 0;
+
+    noBtn2.addEventListener('mouseenter', dodge);
+    noBtn2.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); });
+
+    function dodge() {
+      if (dodgeCount >= 3) {
+        noBtn2.style.transform = 'none';
+        noBtn2.style.position = 'relative';
+        return;
+      }
+      dodgeCount++;
+      const x = (Math.random() - 0.5) * 200;
+      const y = (Math.random() - 0.5) * 150;
+      noBtn2.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    document.getElementById('yesBtn2').addEventListener('click', () => showStage('stage4'));
+    noBtn2.addEventListener('click', () => {
+      triggerConfetti();
+      showStage('stageWholesome');
+    });
+
+    // Stage 4
+    document.getElementById('yesBtn3').addEventListener('click', () => {
+      triggerConfetti();
+      showStage('stage5');
+    });
+
+    // Confetti
+    const confettiColors = ['#ff6b9d', '#ffd700', '#ff1744', '#e040fb', '#7c4dff', '#00e5ff', '#69f0ae'];
+    function triggerConfetti() {
+      const container = document.getElementById('confettiContainer');
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => {
+          const p = document.createElement('div');
+          p.className = 'confetti-piece';
+          const c = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+          p.style.left = Math.random() * 100 + '%';
+          p.style.animationDuration = (Math.random() * 2 + 2) + 's';
+          p.style.animationDelay = Math.random() * 0.5 + 's';
+          if (Math.random() > 0.5) {
+            p.style.borderRadius = '50%';
+            p.style.background = c;
+          } else {
+            p.style.width = (Math.random() * 8 + 5) + 'px';
+            p.style.height = (Math.random() * 12 + 6) + 'px';
+            p.style.background = c;
+          }
+          container.appendChild(p);
+          setTimeout(() => p.remove(), 5000);
+        }, i * 30);
+      }
+    }
+
+    // Floating hearts
+    const heartEmojis = ['💕', '💖', '💗', '✨', '🌸', '💝'];
+    const heartsContainer = document.getElementById('floatingHearts');
+    function createHeart() {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      h.style.left = Math.random() * 100 + '%';
+      h.style.fontSize = (Math.random() * 16 + 12) + 'px';
+      h.style.animationDuration = (Math.random() * 8 + 6) + 's';
+      heartsContainer.appendChild(h);
+      setTimeout(() => h.remove(), 16000);
+    }
+    setInterval(createHeart, 1200);
+
+    // Sparkle on click
+    document.addEventListener('click', (e) => {
+      for (let i = 0; i < 5; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.textContent = ['✨', '💖', '⭐'][Math.floor(Math.random() * 3)];
+        sp.style.left = (e.clientX + (Math.random() - 0.5) * 50) + 'px';
+        sp.style.top = (e.clientY + (Math.random() - 0.5) * 50) + 'px';
+        sp.style.fontSize = (Math.random() * 12 + 10) + 'px';
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 600);
+      }
+    });
+  </script>
+
+</body>
+</html>

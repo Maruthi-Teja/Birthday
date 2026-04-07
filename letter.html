@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Letter For You 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .letter {
+      max-width: 620px; width: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,107,157,0.2);
+      border-radius: 28px; padding: 45px 35px;
+      position: relative; overflow: hidden;
+      text-align: left;
+    }
+    .letter::before {
+      content: '💌'; position: absolute; top: -15px; left: 50%;
+      transform: translateX(-50%); font-size: 2rem;
+      background: linear-gradient(135deg, #1a0a2e, #2d1b4e); padding: 0 15px;
+    }
+    .letter-greeting {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem; color: var(--pink);
+      margin-bottom: 20px;
+    }
+    .letter-body {
+      font-size: 1.05rem; line-height: 2;
+      color: rgba(255,255,255,0.85);
+    }
+    .letter-sign {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8rem; color: var(--gold);
+      text-align: right; margin-top: 30px;
+    }
+    @media (max-width: 600px) {
+      .letter { padding: 30px 20px; border-radius: 20px; }
+      .letter-greeting { font-size: 1.8rem; }
+      .letter-body { font-size: 0.95rem; line-height: 1.8; }
+      .letter-sign { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas class="stars" id="starsCanvas"></canvas>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="page" style="padding-bottom: 80px;">
+    <h2 class="section-title" style="margin-bottom: 35px;">A Letter For You</h2>
+    <div class="letter">
+      <p class="letter-greeting">My Dearest Love,</p>
+      <p class="letter-body">
+        On this special day, I want you to know just how much you mean to me.
+        You are the sunshine that lights up my darkest days, the melody in every
+        song I hear, and the reason my heart beats with so much joy.
+        <br><br>
+        Every moment spent with you feels like a beautiful dream I never want
+        to wake up from. Your smile, your laugh, your kindness — everything
+        about you makes this world a more magical place.
+        <br><br>
+        Happy Birthday, my love. Today and every day, I celebrate you.
+        You deserve all the happiness in the universe and more. 🌹
+      </p>
+      <p class="letter-sign">Forever Yours ❤️</p>
+    </div>
+  </div>
+
+  <nav class="nav-bar">
+    <a href="photos.html" class="nav-btn">← Back</a>
+    <div class="nav-dots">
+      <div class="nav-dot"></div>
+      <div class="nav-dot"></div>
+      <div class="nav-dot"></div>
+      <div class="nav-dot active"></div>
+      <div class="nav-dot"></div>
+      <div class="nav-dot"></div>
+    </div>
+    <a href="cause.html" class="nav-btn gold">Next →</a>
+  </nav>
+
+  <script src="shared.js"></script>
+</body>
+</html>
